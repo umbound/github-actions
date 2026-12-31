@@ -38,7 +38,7 @@ class GitHub:
                 "Accept": "application/vnd.github+json",
                 "Content-Type": "application/json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "rtkelly-labs-github-actions",
+                "User-Agent": "umbound-github-actions",
             },
         )
         try:

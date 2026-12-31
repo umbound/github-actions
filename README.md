@@ -160,15 +160,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - id: gather
-        uses: rtkelly-labs/github-actions/pr-context@REVIEWED_COMMIT_SHA
+        uses: umbound/github-actions/pr-context@REVIEWED_COMMIT_SHA
       # Your trusted agent consumes steps.gather.outputs.context-file and
       # writes its judgment to an agreed path under runner.temp.
       # Omit assessment-file until an agent is integrated: size is still reported.
       - id: present
-        uses: rtkelly-labs/github-actions/pr-assessment@REVIEWED_COMMIT_SHA
+        uses: umbound/github-actions/pr-assessment@REVIEWED_COMMIT_SHA
         with:
           context-file: ${{ steps.gather.outputs.context-file }}
-      - uses: rtkelly-labs/github-actions/sticky-comment@REVIEWED_COMMIT_SHA
+      - uses: umbound/github-actions/sticky-comment@REVIEWED_COMMIT_SHA
         with:
           session: pr-scope-assessment
           markdown-file: ${{ steps.present.outputs.markdown-file }}
@@ -198,7 +198,7 @@ PYTHONPATH=src uv run python -m estate_actions.presentation temp/audit/snapshot.
 ```
 
 Gather uses `GH_TOKEN`, falling back to `gh auth token`, and enumerates accessible
-personal `rtkelly13`, `Resultful`, and `rtkelly-labs` repositories, including private,
+personal `rtkelly13`, `Resultful`, `umbound`, and `rtkelly-labs` repositories, including private,
 archived, and fork repositories. It paginates all open/closed/merged PRs. Explicit
 `--owners` and `--states open` narrow the selection. No labels, comments, branches,
 or repository settings are changed by the audit.

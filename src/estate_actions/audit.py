@@ -159,12 +159,12 @@ def gather_one(client: GitHub, row: dict[str, object], cache: Path) -> dict[str,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--owners", nargs="+", default=["rtkelly13", "Resultful", "rtkelly-labs"])
+    parser.add_argument("--owners", nargs="+", default=["rtkelly13", "Resultful", "umbound", "rtkelly-labs"])
     parser.add_argument("--states", choices=("open", "all"), default="all")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     token = os.environ.get("GH_TOKEN") or subprocess.check_output(["gh", "auth", "token"], text=True).strip()
-    client = GitHub(token, "rtkelly-labs/github-actions")
+    client = GitHub(token, "umbound/github-actions")
     output: Path = args.output
     output.mkdir(parents=True, exist_ok=True)
     repos = repositories(client, args.owners)
